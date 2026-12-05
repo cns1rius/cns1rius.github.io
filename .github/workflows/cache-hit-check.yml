@@ -3,7 +3,6 @@ name: Vercel 缓存命中检查
 on:
   push:
     branches: [main]
-    # HIT.txt 提交不触发本工作流，避免死循环
     paths-ignore:
       - 'HIT.txt'
   workflow_dispatch:
@@ -17,23 +16,24 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      # Vercel 构建约 60s，再缓冲 60s 确保部署完成
+      # 等待 Vercel 构建并完成边缘部署
       - name: 等待 Vercel 部署完成
-        run: sleep 120
+        run: sleep 90
 
-      - name: 提取 sitemap 所有页面 URL
+      - name: 提取 sitemap.xml 所有页面 URL
         run: |
           curl -s -m 30 https://blog.s1rius.space/sitemap.xml \
             | grep -oP '(?<=<loc>)[^<]+' \
-            | sed 's/\r$//' > urls.txt
+            | sed 's/\r$//' \
+            | sort -u > urls.txt
           echo "sitemap 共 $(wc -l < urls.txt) 个页面"
 
-      # 第一遍：预热边缘缓存（curl 无客户端缓存，天然忽略客户端缓存）
+      # 第一遍：预热边缘缓存
       - name: 第一遍 curl（预热边缘缓存）
         run: |
           cat urls.txt | xargs -P 8 -I {} curl -s -o /dev/null -m 20 "{}" || true
 
-      # 第二遍：检查 X-Vercel-Cache 是否 HIT
+      # 第二遍：检查 X-Vercel-Cache 命中率
       - name: 第二遍 curl（检查命中）
         run: |
           total=0; hit=0; miss=0
@@ -77,7 +77,7 @@ jobs:
 
           cat HIT.txt
 
-      - name: 上传 HIT.txt 为 artifact（不提交到仓库，避免污染 main）
+      - name: 上传 HIT.txt 为 artifact
         uses: actions/upload-artifact@v4
         with:
           name: hit-report
