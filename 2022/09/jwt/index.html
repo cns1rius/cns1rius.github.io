@@ -760,10 +760,10 @@ const launchTs = 1638288000000;
 
           if (pagePvEl) {
             try {
+              // window.location.pathname 本身已做过一次 URL 编码，直接拼接与旧版一致，避免双重编码导致中文/空格标题查出 0
               const pathname = window.location.pathname;
-              const encoded = encodeURIComponent(pathname);
               const res = await fetch(
-                `${umamiServerUrl}/api/websites/${umamiWebsiteId}/stats?startAt=0&endAt=${now}&url=${encoded}&path=${encoded}`,
+                `${umamiServerUrl}/api/websites/${umamiWebsiteId}/stats?startAt=0&endAt=${now}&url=${pathname}&path=${pathname}`,
                 { headers }
               );
               if (res.ok) {
