@@ -25,14 +25,14 @@
 <p>尝试<code>?id=</code>处注入</p>
 <p>发现报错</p>
 <p><code>file_get_contents(1'.php)</code></p>
-<p><img src="/img/image-20221018212038190.webp" alt="image-20221018212038190"></p>
+<p><img src="/img/image-20221018212038190.webp" alt="image-20221018212038190" referrerpolicy="no-referrer" loading="lazy" decoding="async"></p>
 <p>直接读取 flag<code>?id=flag</code></p>
 <p>flag 出现</p>
 <h2 id="web381">web381</h2>
 <p>再次尝试上题思路，发现无回显</p>
 <p>再次翻看源码</p>
 <p>发现到 css 文件中出现了一个特殊地址</p>
-<p><img src="/img/image-20221018212406542.webp" alt="image-20221018212406542"></p>
+<p><img src="/img/image-20221018212406542.webp" alt="image-20221018212406542" referrerpolicy="no-referrer" loading="lazy" decoding="async"></p>
 <p>尝试打开，之后回退文件地址</p>
 <p>直到退至/alsckdfy/出现 flag</p>
 <blockquote>
@@ -58,18 +58,18 @@
 <p>方法一：写个脚本生成密码字典</p>
 <p>方法二：使用 burp 爆破时</p>
 <p>将 password 设为两个变量</p>
-<p><img src="/img/image-20221019153048062.webp" alt="image-20221019153048062"></p>
+<p><img src="/img/image-20221019153048062.webp" alt="image-20221019153048062" referrerpolicy="no-referrer" loading="lazy" decoding="async"></p>
 <p>$1 设置成小写字母长度：2</p>
-<p><img src="/img/image-20221019153017681.webp" alt="image-20221019153017681"></p>
+<p><img src="/img/image-20221019153017681.webp" alt="image-20221019153017681" referrerpolicy="no-referrer" loading="lazy" decoding="async"></p>
 <p>$2 设置成 3 位数字</p>
-<p><img src="/img/image-20221019153029106.webp" alt="image-20221019153029106"></p>
+<p><img src="/img/image-20221019153029106.webp" alt="image-20221019153029106" referrerpolicy="no-referrer" loading="lazy" decoding="async"></p>
 <p><code>password=xy123</code></p>
 <h2 id="web385">web385</h2>
 <p>登陆界面进不去</p>
 <p>扫目录</p>
 <p>发现有 install 没删</p>
 <p>重置管理员密码</p>
-<p><img src="/img/image-20221028144108992.webp" alt="image-20221028144108992"></p>
+<p><img src="/img/image-20221028144108992.webp" alt="image-20221028144108992" referrerpolicy="no-referrer" loading="lazy" decoding="async"></p>
 <blockquote>
 <p>一些网页模板的安装通常通过/install 目录进行安装</p>
 <p>部分开发人员忘记删除 install 等目录就会暴露出一些特殊的功能点</p>
@@ -79,28 +79,28 @@
 <p>重置后密码为 admin888</p>
 <h2 id="web386">web386</h2>
 <p>再次访问 install 发现有个 lock.bat 给锁定住了</p>
-<p><img src="/img/image-20221028151039705.webp" alt="image-20221028151039705"></p>
+<p><img src="/img/image-20221028151039705.webp" alt="image-20221028151039705" referrerpolicy="no-referrer" loading="lazy" decoding="async"></p>
 <p>最开始几道题是前端用了后端文件</p>
 <p>这题回去访问前端的同名文件 即本来应该调用的前端页面</p>
 <p>发现第一行注释</p>
-<p><img src="/img/image-20221028150737179.webp" alt="image-20221028150737179"></p>
+<p><img src="/img/image-20221028150737179.webp" alt="image-20221028150737179" referrerpolicy="no-referrer" loading="lazy" decoding="async"></p>
 <p>访问 clear ：“清理成功”</p>
 <p>回想到，install 里的 lock，直接删</p>
 <p><code>clear.php?file=./install/lock.dat</code></p>
 <p>这次访问 install 能重置了</p>
-<p><img src="/img/image-20221028151345438.webp" alt="image-20221028151345438"></p>
+<p><img src="/img/image-20221028151345438.webp" alt="image-20221028151345438" referrerpolicy="no-referrer" loading="lazy" decoding="async"></p>
 <p>返回后台登录初始账户</p>
 <h2 id="387">387</h2>
 <p>发现 robots</p>
-<p><img src="/img/image-20221028151846193.webp" alt="image-20221028151846193"></p>
+<p><img src="/img/image-20221028151846193.webp" alt="image-20221028151846193" referrerpolicy="no-referrer" loading="lazy" decoding="async"></p>
 <p>提示 debug，访问</p>
 <p>提示 file 不存在</p>
 <p>尝试 get 进去个 file</p>
-<p><img src="/img/image-20221028152040695.webp" alt="image-20221028152040695"></p>
-<p><img src="/img/image-20221028152143283.webp" alt="image-20221028152143283"></p>
+<p><img src="/img/image-20221028152040695.webp" alt="image-20221028152040695" referrerpolicy="no-referrer" loading="lazy" decoding="async"></p>
+<p><img src="/img/image-20221028152143283.webp" alt="image-20221028152143283" referrerpolicy="no-referrer" loading="lazy" decoding="async"></p>
 <p>使用 log 执行命令将 lock 删除</p>
 <p><code>&#x3C;?php unlink('/var/www/html/install/lock.dat')；?></code></p>
-<p><img src="/img/image-20221028155008033.webp" alt="image-20221028155008033"></p>
+<p><img src="/img/image-20221028155008033.webp" alt="image-20221028155008033" referrerpolicy="no-referrer" loading="lazy" decoding="async"></p>
 <p>还有种执行方式是将命令通过读取文件显示回显</p>
 <p><code>&#x3C;?php system('==shell== > /var/www/html/1.txt');?></code></p> </div> </div> <!-- 标签列表 --> <div class="mt-8 pt-5 border-t border-[var(--border-subtle)] flex flex-wrap items-center gap-2" data-pagefind-ignore="all"> <svg width="1em" height="1em" viewBox="0 0 24 24" class="w-4 h-4 text-[var(--primary)]" data-icon="lucide:tags">   <use href="#ai:lucide:tags"></use>  </svg> <a href="/tags/web/" class="px-3 py-1 rounded-full text-xs font-medium bg-[var(--primary-soft)] text-[var(--primary-hover)] hover:bg-[var(--primary)] hover:text-white transition-colors">
 #web </a><a href="/tags/ctfshow/" class="px-3 py-1 rounded-full text-xs font-medium bg-[var(--primary-soft)] text-[var(--primary-hover)] hover:bg-[var(--primary)] hover:text-white transition-colors">

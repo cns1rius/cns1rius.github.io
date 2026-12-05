@@ -23,10 +23,10 @@
 <p>原来装了些插件，比如patch啥的，<span class="blog-psw" title="你知道的太多了">之前就入个门的我跟风装的，其实都没咋用</span>，这里就先不说了</p>
 <p><code>./IDA/cfg/hexrays.cfg</code>这个配置文件的这三个配置改成这样</p>
 <p>效果：ida开局空格进汇编，然后tab，自动就把汇编和伪代码窗口横向拆分合并，并自动开启sync，非常好用，免去ida开局手动开启</p>
-<p><img src="/img/image-20261015164423953.webp" alt="image-20261015164423953"></p>
+<p><img src="/img/image-20261015164423953.webp" alt="image-20261015164423953" referrerpolicy="no-referrer" loading="lazy" decoding="async"></p>
 <h3 id="pwndbg">pwndbg</h3>
 <p>gdbinit配置文件自己搜一下，基本都差不多</p>
-<div class="code-block-wrapper" data-lang="SH" data-pagefind-ignore="all"><div class="code-toolbar"><div class="code-toolbar-left"><button type="button" class="code-collapse-btn" aria-label="折叠或展开代码块" title="折叠 / 展开">▾</button><span class="code-lang-label">SH</span></div><button type="button" class="code-copy-btn" aria-label="复制代码" title="复制代码">复制</button></div><div class="code-body"><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="sh" data-pagefind-ignore="all"><code><span class="line"><span style="color:#79B8FF">source</span><span style="color:#9ECBFF"> /home/s1rius/pwndbg/gdbinit.py</span></span>
+<div class="code-block-wrapper" data-lang="Shell" data-pagefind-ignore="all"><div class="code-toolbar"><div class="code-toolbar-left"><span class="code-mac-dots" aria-hidden="true"><i class="dot-red"></i><i class="dot-yellow"></i><i class="dot-green"></i></span><span class="code-lang-label">Shell</span></div><div class="code-toolbar-right"><button type="button" class="code-copy-btn" aria-label="复制代码" title="复制代码"><svg class="icon-copy" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg><svg class="icon-check" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg><span class="code-copy-label">复制</span></button><button type="button" class="code-collapse-btn" aria-label="折叠或展开代码块" title="折叠 / 展开"><svg class="icon-chevron" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button></div></div><div class="code-body"><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="sh" data-pagefind-ignore="all"><code><span class="line"><span style="color:#79B8FF">source</span><span style="color:#9ECBFF"> /home/s1rius/pwndbg/gdbinit.py</span></span>
 <span class="line"></span>
 <span class="line"><span style="color:#6A737D"># ============ GDB 原生：交互体验 ============</span></span>
 <span class="line"><span style="color:#6A737D"># 退出/重启程序时不再二次确认</span></span>
@@ -94,7 +94,7 @@
 </blockquote>
 <p>还有就是pwntools和gdb联动，有<code>gdb.debug</code> 和<code>gdb.attach</code>两种方式各有各的优缺点，我目前一般用debug</p>
 <p>下面有道题是带端口的程序调试</p>
-<div class="code-block-wrapper" data-lang="PY" data-pagefind-ignore="all"><div class="code-toolbar"><div class="code-toolbar-left"><button type="button" class="code-collapse-btn" aria-label="折叠或展开代码块" title="折叠 / 展开">▾</button><span class="code-lang-label">PY</span></div><button type="button" class="code-copy-btn" aria-label="复制代码" title="复制代码">复制</button></div><div class="code-body"><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="py" data-pagefind-ignore="all"><code><span class="line"><span style="color:#E1E4E8">p </span><span style="color:#F97583">=</span><span style="color:#E1E4E8"> process(</span><span style="color:#9ECBFF">"./tboxgw"</span><span style="color:#E1E4E8">)</span></span>
+<div class="code-block-wrapper" data-lang="Python" data-pagefind-ignore="all"><div class="code-toolbar"><div class="code-toolbar-left"><span class="code-mac-dots" aria-hidden="true"><i class="dot-red"></i><i class="dot-yellow"></i><i class="dot-green"></i></span><span class="code-lang-label">Python</span></div><div class="code-toolbar-right"><button type="button" class="code-copy-btn" aria-label="复制代码" title="复制代码"><svg class="icon-copy" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg><svg class="icon-check" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg><span class="code-copy-label">复制</span></button><button type="button" class="code-collapse-btn" aria-label="折叠或展开代码块" title="折叠 / 展开"><svg class="icon-chevron" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button></div></div><div class="code-body"><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="py" data-pagefind-ignore="all"><code><span class="line"><span style="color:#E1E4E8">p </span><span style="color:#F97583">=</span><span style="color:#E1E4E8"> process(</span><span style="color:#9ECBFF">"./tboxgw"</span><span style="color:#E1E4E8">)</span></span>
 <span class="line"><span style="color:#E1E4E8">gdb.attach(p, </span><span style="color:#FFAB70">gdbscript</span><span style="color:#F97583">=</span><span style="color:#9ECBFF">"b *0x40271E</span><span style="color:#79B8FF">\n</span><span style="color:#9ECBFF">c"</span><span style="color:#E1E4E8">)</span></span>
 <span class="line"><span style="color:#E1E4E8">io </span><span style="color:#F97583">=</span><span style="color:#E1E4E8"> remote(</span><span style="color:#9ECBFF">"127.0.0.1"</span><span style="color:#E1E4E8">, </span><span style="color:#79B8FF">8888</span><span style="color:#E1E4E8">)</span></span>
 <span class="line"><span style="color:#6A737D"># io=remote("39.106.48.123",44314)</span></span></code></pre></div></div>
@@ -105,12 +105,12 @@
 <h2 id="哪边是好的">哪边是好的</h2>
 <p>学习一下pwntools的send、sendline、p64什么的</p>
 <h2 id="abyss-shellcode">Abyss Shellcode</h2>
-<p><img src="/img/image-20261015162846251.webp" alt="image-20261015162846251"></p>
+<p><img src="/img/image-20261015162846251.webp" alt="image-20261015162846251" referrerpolicy="no-referrer" loading="lazy" decoding="async"></p>
 <p>关键代码就在写注释的这三行代码</p>
 <p>输进去个<code>asm(shellcraft.sh())</code>即可</p>
 <h2 id="heavensdoor">heavensdoor</h2>
-<p><img src="/img/image-20261015163430709.webp" alt="image-20261015163430709"></p>
-<p><img src="/img/image-20261015163929119.webp" alt="image-20261015163929119"></p>
+<p><img src="/img/image-20261015163430709.webp" alt="image-20261015163430709" referrerpolicy="no-referrer" loading="lazy" decoding="async"></p>
+<p><img src="/img/image-20261015163929119.webp" alt="image-20261015163929119" referrerpolicy="no-referrer" loading="lazy" decoding="async"></p>
 <p>有栈溢出，有后门</p>
 <p><code>buf_</code>在<code>rbp-28h</code>，函数返回地址在<code>rbp+8</code>，那么要填<code>0x28+8</code>字节把栈从buf到rbp填满，下行就是函数返回地址，填上<code>p64(heavens_door_addr)</code>，本地跑一下发现段错误了，ropgadget找个ret填上对齐一下，这里可以通过pwntools和gdb联动看段错误具体信息，判断是不是没对齐导致的</p>
 <p><span class="blog-psw" title="你知道的太多了">队里PWN✌说的，不对的话打他</span></p>
@@ -119,7 +119,7 @@
 <p>如果在movaps指令崩溃就是要对齐</p>
 </blockquote>
 <h2 id="未公开手稿">未公开手稿</h2>
-<p><img src="/img/image-20261015172736274.webp" alt="image-20261015172736274"></p>
+<p><img src="/img/image-20261015172736274.webp" alt="image-20261015172736274" referrerpolicy="no-referrer" loading="lazy" decoding="async"></p>
 <p>格式化字符串漏洞</p>
 <div class="table-wrap"><table>
 <thead>
@@ -164,7 +164,7 @@
 <h2 id="格式化打印机">格式化打印机</h2>
 <p>黑盒的格式化字符串漏洞简单题</p>
 <h2 id="老东西你的替身是最没用哒">老东西，你的替身是最没用哒！</h2>
-<p><img src="/img/image-20261015185126595.webp" alt="image-20261015185126595"></p>
+<p><img src="/img/image-20261015185126595.webp" alt="image-20261015185126595" referrerpolicy="no-referrer" loading="lazy" decoding="async"></p>
 <p>给了写bss段shell_area功能，肯定要写shellcode</p>
 <p>没有主动跳shell_area地址，只能自己构造，没有栈溢出，但是有个fmt，%n有写功能，具体要借助pwntools的fmtstr_payload构造fmt写payload</p>
 <div class="table-wrap"><table>
@@ -193,18 +193,18 @@
 </tr>
 </tbody>
 </table></div>
-<p><img src="/img/image-20261015185906065.webp" alt="image-20261015185906065"></p>
-<p><img src="/img/image-20261015184340683.webp" alt="image-20261015184340683"></p>
-<p><img src="/img/image-20261015185019144.webp" alt="image-20261015185019144"></p>
+<p><img src="/img/image-20261015185906065.webp" alt="image-20261015185906065" referrerpolicy="no-referrer" loading="lazy" decoding="async"></p>
+<p><img src="/img/image-20261015184340683.webp" alt="image-20261015184340683" referrerpolicy="no-referrer" loading="lazy" decoding="async"></p>
+<p><img src="/img/image-20261015185019144.webp" alt="image-20261015185019144" referrerpolicy="no-referrer" loading="lazy" decoding="async"></p>
 <p>简单算一下：</p>
-<div class="code-block-wrapper" data-lang="C" data-pagefind-ignore="all"><div class="code-toolbar"><div class="code-toolbar-left"><button type="button" class="code-collapse-btn" aria-label="折叠或展开代码块" title="折叠 / 展开">▾</button><span class="code-lang-label">C</span></div><button type="button" class="code-copy-btn" aria-label="复制代码" title="复制代码">复制</button></div><div class="code-body"><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="c" data-pagefind-ignore="all"><code><span class="line"><span style="color:#E1E4E8">RDI </span><span style="color:#F97583">-></span><span style="color:#F97583"> &#x26;</span><span style="color:#FFAB70">format</span><span style="color:#E1E4E8">[</span><span style="color:#79B8FF">0</span><span style="color:#E1E4E8">] </span><span style="color:#F97583">-></span><span style="color:#F97583"> %</span><span style="color:#79B8FF">1</span><span style="color:#E1E4E8">$p</span><span style="color:#6A737D">         // 借rdi获取栈上任意一个地址</span></span>
+<div class="code-block-wrapper" data-lang="C" data-pagefind-ignore="all"><div class="code-toolbar"><div class="code-toolbar-left"><span class="code-mac-dots" aria-hidden="true"><i class="dot-red"></i><i class="dot-yellow"></i><i class="dot-green"></i></span><span class="code-lang-label">C</span></div><div class="code-toolbar-right"><button type="button" class="code-copy-btn" aria-label="复制代码" title="复制代码"><svg class="icon-copy" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg><svg class="icon-check" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg><span class="code-copy-label">复制</span></button><button type="button" class="code-collapse-btn" aria-label="折叠或展开代码块" title="折叠 / 展开"><svg class="icon-chevron" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button></div></div><div class="code-body"><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="c" data-pagefind-ignore="all"><code><span class="line"><span style="color:#E1E4E8">RDI </span><span style="color:#F97583">-></span><span style="color:#F97583"> &#x26;</span><span style="color:#FFAB70">format</span><span style="color:#E1E4E8">[</span><span style="color:#79B8FF">0</span><span style="color:#E1E4E8">] </span><span style="color:#F97583">-></span><span style="color:#F97583"> %</span><span style="color:#79B8FF">1</span><span style="color:#E1E4E8">$p</span><span style="color:#6A737D">         // 借rdi获取栈上任意一个地址</span></span>
 <span class="line"><span style="color:#E1E4E8">rsp </span><span style="color:#F97583">-></span><span style="color:#F97583"> %</span><span style="color:#79B8FF">6</span><span style="color:#E1E4E8">$p</span></span>
 <span class="line"><span style="color:#E1E4E8">format </span><span style="color:#F97583">-></span><span style="color:#79B8FF"> 6</span><span style="color:#F97583">+</span><span style="color:#79B8FF">2</span><span style="color:#F97583">=%</span><span style="color:#79B8FF">8</span><span style="color:#E1E4E8">$p</span><span style="color:#6A737D">                // offset值是这个</span></span>
 <span class="line"><span style="color:#E1E4E8">canary</span><span style="color:#F97583">=</span><span style="color:#E1E4E8">rsp</span><span style="color:#F97583">+0x</span><span style="color:#79B8FF">43</span><span style="color:#F97583"> -></span><span style="color:#F97583"> 0x</span><span style="color:#79B8FF">43</span><span style="color:#F97583">+</span><span style="color:#79B8FF">6</span><span style="color:#F97583">=%</span><span style="color:#79B8FF">73</span><span style="color:#E1E4E8">$p</span><span style="color:#6A737D">   // canary要提前获取到用于sign_note的覆盖</span></span>
 <span class="line"><span style="color:#E1E4E8">ret </span><span style="color:#F97583">-></span><span style="color:#F97583"> &#x26;</span><span style="color:#FFAB70">format</span><span style="color:#E1E4E8">[</span><span style="color:#79B8FF">0</span><span style="color:#E1E4E8">] </span><span style="color:#F97583">+</span><span style="color:#E1E4E8"> (</span><span style="color:#F97583">0x</span><span style="color:#79B8FF">608</span><span style="color:#F97583">-0x</span><span style="color:#79B8FF">3f0</span><span style="color:#E1E4E8">)</span><span style="color:#6A737D"> // 要改的值的地址</span></span></code></pre></div></div>
 <p>联调一下，发现完全正确</p>
-<p><img src="/img/image-20261015194548888.webp" alt="image-20261015194548888"></p>
-<div class="code-block-wrapper" data-lang="PY" data-pagefind-ignore="all"><div class="code-toolbar"><div class="code-toolbar-left"><button type="button" class="code-collapse-btn" aria-label="折叠或展开代码块" title="折叠 / 展开">▾</button><span class="code-lang-label">PY</span></div><button type="button" class="code-copy-btn" aria-label="复制代码" title="复制代码">复制</button></div><div class="code-body"><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="py" data-pagefind-ignore="all"><code><span class="line"><span style="color:#F97583">from</span><span style="color:#E1E4E8"> pwn </span><span style="color:#F97583">import</span><span style="color:#F97583"> *</span></span>
+<p><img src="/img/image-20261015194548888.webp" alt="image-20261015194548888" referrerpolicy="no-referrer" loading="lazy" decoding="async"></p>
+<div class="code-block-wrapper" data-lang="Python" data-pagefind-ignore="all"><div class="code-toolbar"><div class="code-toolbar-left"><span class="code-mac-dots" aria-hidden="true"><i class="dot-red"></i><i class="dot-yellow"></i><i class="dot-green"></i></span><span class="code-lang-label">Python</span></div><div class="code-toolbar-right"><button type="button" class="code-copy-btn" aria-label="复制代码" title="复制代码"><svg class="icon-copy" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg><svg class="icon-check" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg><span class="code-copy-label">复制</span></button><button type="button" class="code-collapse-btn" aria-label="折叠或展开代码块" title="折叠 / 展开"><svg class="icon-chevron" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button></div></div><div class="code-body"><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="py" data-pagefind-ignore="all"><code><span class="line"><span style="color:#F97583">from</span><span style="color:#E1E4E8"> pwn </span><span style="color:#F97583">import</span><span style="color:#F97583"> *</span></span>
 <span class="line"></span>
 <span class="line"><span style="color:#E1E4E8">context(</span></span>
 <span class="line"><span style="color:#FFAB70">    arch</span><span style="color:#F97583">=</span><span style="color:#9ECBFF">"amd64"</span><span style="color:#E1E4E8">, </span><span style="color:#FFAB70">os</span><span style="color:#F97583">=</span><span style="color:#9ECBFF">"linux"</span><span style="color:#E1E4E8">, </span><span style="color:#FFAB70">log_level</span><span style="color:#F97583">=</span><span style="color:#9ECBFF">"debug"</span></span>
@@ -240,15 +240,15 @@
 <span class="line"><span style="color:#E1E4E8">p.interactive()</span></span></code></pre></div></div>
 <h2 id="宇宙射线一">宇宙射线·一</h2>
 <p>给的脚本是能patch任意一个字节</p>
-<p><img src="/img/image-20261015203042475.webp" alt="image-20261015203042475"></p>
-<p><img src="/img/image-20261015203137387.webp" alt="image-20261015203137387"></p>
+<p><img src="/img/image-20261015203042475.webp" alt="image-20261015203042475" referrerpolicy="no-referrer" loading="lazy" decoding="async"></p>
+<p><img src="/img/image-20261015203137387.webp" alt="image-20261015203137387" referrerpolicy="no-referrer" loading="lazy" decoding="async"></p>
 <p>有栈溢出，但是有canary</p>
 <p>既然能patch，那把jz改成jmp，直接绕过</p>
 <p>用keypatch插件看看字节码<span class="blog-psw" title="你知道的太多了">实际patch直接把jz xxx改成ret直接跳过也可以吧）</span></p>
 <p>patch之后会给maps输出，用正则解析一下libc基址</p>
 <p>然后解析一下附件libc获取偏移，然后就是简单的构造rop</p>
 <p><span class="blog-psw" title="你知道的太多了">ds写的，正则还给写错了（</span></p>
-<div class="code-block-wrapper" data-lang="PY" data-pagefind-ignore="all"><div class="code-toolbar"><div class="code-toolbar-left"><button type="button" class="code-collapse-btn" aria-label="折叠或展开代码块" title="折叠 / 展开">▾</button><span class="code-lang-label">PY</span></div><button type="button" class="code-copy-btn" aria-label="复制代码" title="复制代码">复制</button></div><div class="code-body"><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="py" data-pagefind-ignore="all"><code><span class="line"><span style="color:#6A737D">#!/usr/bin/env python3</span></span>
+<div class="code-block-wrapper" data-lang="Python" data-pagefind-ignore="all"><div class="code-toolbar"><div class="code-toolbar-left"><span class="code-mac-dots" aria-hidden="true"><i class="dot-red"></i><i class="dot-yellow"></i><i class="dot-green"></i></span><span class="code-lang-label">Python</span></div><div class="code-toolbar-right"><button type="button" class="code-copy-btn" aria-label="复制代码" title="复制代码"><svg class="icon-copy" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg><svg class="icon-check" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg><span class="code-copy-label">复制</span></button><button type="button" class="code-collapse-btn" aria-label="折叠或展开代码块" title="折叠 / 展开"><svg class="icon-chevron" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button></div></div><div class="code-body"><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="py" data-pagefind-ignore="all"><code><span class="line"><span style="color:#6A737D">#!/usr/bin/env python3</span></span>
 <span class="line"><span style="color:#F97583">from</span><span style="color:#E1E4E8"> pwn </span><span style="color:#F97583">import</span><span style="color:#F97583"> *</span></span>
 <span class="line"><span style="color:#F97583">import</span><span style="color:#E1E4E8"> re</span></span>
 <span class="line"></span>
@@ -336,14 +336,14 @@
 <p>本来可以用shellcraft的read但是这里read不接受非立即数，没法[rbp-xxx]</p>
 <p>所以只能手动</p>
 <p>然后第二关看一下sandbox <span class="blog-psw" title="你知道的太多了">ruby写的那个是个潮罢 拉黑了</span></p>
-<p><img src="/img/image-20261024180108913.webp" alt="image-20261024180108913"></p>
+<p><img src="/img/image-20261024180108913.webp" alt="image-20261024180108913" referrerpolicy="no-referrer" loading="lazy" decoding="async"></p>
 <p>可以用shellcraft的syscall省点力气</p>
 <p>照着cat2的代码写syscall</p>
-<p><img src="/img/image-20261024173435971.webp" alt="image-20261024173435971"></p>
+<p><img src="/img/image-20261024173435971.webp" alt="image-20261024173435971" referrerpolicy="no-referrer" loading="lazy" decoding="async"></p>
 <p>完事发现不能用</p>
 <p>查一下openat和writev的调用方法和open、write有什么区别</p>
 <p>然后跟着改就好了</p>
-<div class="code-block-wrapper" data-lang="PY" data-pagefind-ignore="all"><div class="code-toolbar"><div class="code-toolbar-left"><button type="button" class="code-collapse-btn" aria-label="折叠或展开代码块" title="折叠 / 展开">▾</button><span class="code-lang-label">PY</span></div><button type="button" class="code-copy-btn" aria-label="复制代码" title="复制代码">复制</button></div><div class="code-body"><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="py" data-pagefind-ignore="all"><code><span class="line"><span style="color:#F97583">from</span><span style="color:#E1E4E8"> pwn </span><span style="color:#F97583">import</span><span style="color:#F97583"> *</span></span>
+<div class="code-block-wrapper" data-lang="Python" data-pagefind-ignore="all"><div class="code-toolbar"><div class="code-toolbar-left"><span class="code-mac-dots" aria-hidden="true"><i class="dot-red"></i><i class="dot-yellow"></i><i class="dot-green"></i></span><span class="code-lang-label">Python</span></div><div class="code-toolbar-right"><button type="button" class="code-copy-btn" aria-label="复制代码" title="复制代码"><svg class="icon-copy" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg><svg class="icon-check" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg><span class="code-copy-label">复制</span></button><button type="button" class="code-collapse-btn" aria-label="折叠或展开代码块" title="折叠 / 展开"><svg class="icon-chevron" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button></div></div><div class="code-body"><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="py" data-pagefind-ignore="all"><code><span class="line"><span style="color:#F97583">from</span><span style="color:#E1E4E8"> pwn </span><span style="color:#F97583">import</span><span style="color:#F97583"> *</span></span>
 <span class="line"></span>
 <span class="line"><span style="color:#E1E4E8">context(</span></span>
 <span class="line"><span style="color:#FFAB70">    arch</span><span style="color:#F97583">=</span><span style="color:#9ECBFF">"amd64"</span><span style="color:#E1E4E8">, </span><span style="color:#FFAB70">os</span><span style="color:#F97583">=</span><span style="color:#9ECBFF">"linux"</span><span style="color:#E1E4E8">, </span><span style="color:#FFAB70">log_level</span><span style="color:#F97583">=</span><span style="color:#9ECBFF">"debug"</span></span>
@@ -367,7 +367,7 @@
 <span class="line"><span style="color:#E1E4E8">p.send(shellcode2)</span></span>
 <span class="line"></span>
 <span class="line"><span style="color:#E1E4E8">p.interactive()</span></span></code></pre></div></div>
-<p><img src="/img/image-20261024173418462.webp" alt="image-20261024173418462"></p>
+<p><img src="/img/image-20261024173418462.webp" alt="image-20261024173418462" referrerpolicy="no-referrer" loading="lazy" decoding="async"></p>
 <h2 id="shellcodegate">Shellcode;Gate</h2>
 <h2 id="from-the-sea-to-the-stars">from the sea, to the stars</h2>
 <p>首先开了个bss段，然后有个栈溢出刚好覆盖返回地址，应该是栈迁移，那就借用leave迁移到new_home</p>
@@ -377,14 +377,14 @@
 <p>然后返回到voyage，借用read，二次写栈</p>
 <p>这里想过用plt调用read，但是gadget好像只有pop rdi，没有后两个参数</p>
 <p>这里有个需要注意的，二次写要避免把read完的下一条指令覆盖成错误指令地址，这里glm给出的解决方法是填一堆ret代替随机字符避免这个问题，在下一条地址的后面跟上system（binsh）即可，不用完整走完</p>
-<p><img src="/img/image-20261017222424258.webp" alt="image-20261017222424258"></p>
+<p><img src="/img/image-20261017222424258.webp" alt="image-20261017222424258" referrerpolicy="no-referrer" loading="lazy" decoding="async"></p>
 <p>具体流程可以在gdb里voyage的call read和vuln的ret设个断点，然后si进去<code>telescope 0x31337000 100</code>看栈变化，对于read的ret返回哪可以，si进read里面，过了两句plt才是真read，把真read的三个ret都打个断点，然后si，看栈位置就好了</p>
 <h2 id="根本没有这种elf">根本没有这种ELF</h2>
 <h2 id="deal-gone-wrong">Deal Gone Wrong</h2>
 <p>简单堆</p>
 <p>后面写</p>
 <h2 id="序排的明小">序排的明小</h2>
-<p><img src="/img/image-20261025165538108.webp" alt="image-20261025165538108"></p>
+<p><img src="/img/image-20261025165538108.webp" alt="image-20261025165538108" referrerpolicy="no-referrer" loading="lazy" decoding="async"></p>
 <p>v1是int，但是scanf传%lu，这样就会覆盖掉i_1</p>
 <p>然后就扩大了可读写范围</p>
 <p>但是注意他后面搞了个排序，可能会打乱rbp-8以及后面的空间</p>
@@ -392,20 +392,20 @@
 <p>那么先泄露canary，先写一堆0到canary之前，然后写个%lu不接受的值，比如符号字母等，他就保持原值不动，保留了canary，排完升序之后就原样不动输出了 <span class="blog-psw" title="你知道的太多了">这里必须泄露，因为后面泄露libc时必定会导致栈被打乱，第三步需要恢复canary，然后ret</span></p>
 <p>然后同样的方法，把libc泄露一下 <span class="blog-psw" title="你知道的太多了">这里没法用put got，因为有排序会打乱rop链顺序</span></p>
 <p>这里排序后被打乱，只需gdb调一下，根据libc main+xxx的末三位匹配leak即可（比如这里是1ca)</p>
-<p><img src="/img/image-20261025170317227.webp" alt="image-20261025170317227"></p>
-<p><img src="/img/image-20261025170340160.webp" alt="image-20261025170340160"></p>
+<p><img src="/img/image-20261025170317227.webp" alt="image-20261025170317227" referrerpolicy="no-referrer" loading="lazy" decoding="async"></p>
+<p><img src="/img/image-20261025170340160.webp" alt="image-20261025170340160" referrerpolicy="no-referrer" loading="lazy" decoding="async"></p>
 <p>也就是以1ca结尾的<code>leak=__libc_start_main+122</code></p>
 <p>然后就要用到onegadget了 <span class="blog-psw" title="你知道的太多了">不是</span>，你会发现onegadget全崩了，条件都不符合</p>
 <p>那就只能另辟蹊径</p>
 <p>用类似滑动窗口的方法，先写xxx个把最后一个固定住，然后再写xxx-1个，把倒数第二个固定住，然后直到固定完canary</p>
-<div class="code-block-wrapper" data-lang="PY" data-pagefind-ignore="all"><div class="code-toolbar"><div class="code-toolbar-left"><button type="button" class="code-collapse-btn" aria-label="折叠或展开代码块" title="折叠 / 展开">▾</button><span class="code-lang-label">PY</span></div><button type="button" class="code-copy-btn" aria-label="复制代码" title="复制代码">复制</button></div><div class="code-body"><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="py" data-pagefind-ignore="all"><code><span class="line"><span style="color:#6A737D"># canary*22+system</span></span>
+<div class="code-block-wrapper" data-lang="Python" data-pagefind-ignore="all"><div class="code-toolbar"><div class="code-toolbar-left"><span class="code-mac-dots" aria-hidden="true"><i class="dot-red"></i><i class="dot-yellow"></i><i class="dot-green"></i></span><span class="code-lang-label">Python</span></div><div class="code-toolbar-right"><button type="button" class="code-copy-btn" aria-label="复制代码" title="复制代码"><svg class="icon-copy" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg><svg class="icon-check" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg><span class="code-copy-label">复制</span></button><button type="button" class="code-collapse-btn" aria-label="折叠或展开代码块" title="折叠 / 展开"><svg class="icon-chevron" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button></div></div><div class="code-body"><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="py" data-pagefind-ignore="all"><code><span class="line"><span style="color:#6A737D"># canary*22+system</span></span>
 <span class="line"><span style="color:#E1E4E8">place(</span><span style="color:#79B8FF">23</span><span style="color:#E1E4E8">, system)    </span><span style="color:#6A737D"># v8[22] = system</span></span>
 <span class="line"><span style="color:#E1E4E8">place(</span><span style="color:#79B8FF">22</span><span style="color:#E1E4E8">, binsh)     </span><span style="color:#6A737D"># v8[21] = binsh</span></span>
 <span class="line"><span style="color:#E1E4E8">place(</span><span style="color:#79B8FF">21</span><span style="color:#E1E4E8">, pop_rdi)   </span><span style="color:#6A737D"># v8[20] = pop_rdi</span></span>
 <span class="line"><span style="color:#E1E4E8">place(</span><span style="color:#79B8FF">20</span><span style="color:#E1E4E8">, ret_g)     </span><span style="color:#6A737D"># v8[19] = ret，且 [0..18] 全是 canary -> v8[17] = canary ✓</span></span></code></pre></div></div>
 <p>然后输0 ret触发即可了</p>
 <h2 id="最后的回响">最后的回响</h2>
-<p><img src="/img/image-20261031151409515.webp" alt="image-20261031151409515"></p>
+<p><img src="/img/image-20261031151409515.webp" alt="image-20261031151409515" referrerpolicy="no-referrer" loading="lazy" decoding="async"></p>
 <p>fmt漏洞，能控限制format[10]开始的48字节
 先尝试%p读获取leak等</p>
 <p>然后准备往rbp+8写rop链</p>
@@ -432,7 +432,7 @@
 <p>其他就没啥区别了</p>
 <blockquote>
 <p>put got的时候有个空格0a，导致system等的地址是错的，没发现导致调了好几遍</p>
-<p><img src="/img/image-20261018172008287.webp" alt="image-20261018172008287"></p>
+<p><img src="/img/image-20261018172008287.webp" alt="image-20261018172008287" referrerpolicy="no-referrer" loading="lazy" decoding="async"></p>
 <p>出题人带头哈气</p>
 </blockquote>
 <h2 id="听见你说">听见你说～</h2>
@@ -441,26 +441,26 @@
 <h2 id="宇宙射线二">宇宙射线·二</h2>
 <h2 id="big-shot">BIG SHOT</h2>
 <p>这题漏洞在于能给pitch写比他长度大24的字符串，导致溢出，然后覆盖掉下一个块的头</p>
-<p><img src="/img/image-20261101155251454.webp" alt="image-20261101155251454"></p>
-<p><img src="/img/image-20261101155234651.webp" alt="image-20261101155234651"></p>
+<p><img src="/img/image-20261101155251454.webp" alt="image-20261101155251454" referrerpolicy="no-referrer" loading="lazy" decoding="async"></p>
+<p><img src="/img/image-20261101155234651.webp" alt="image-20261101155234651" referrerpolicy="no-referrer" loading="lazy" decoding="async"></p>
 <p>首先建两个块</p>
-<p><img src="/img/image-20261101154615048.webp" alt="image-20261101154615048"></p>
-<p><img src="/img/image-20261101154630039.webp" alt="image-20261101154630039"></p>
+<p><img src="/img/image-20261101154615048.webp" alt="image-20261101154615048" referrerpolicy="no-referrer" loading="lazy" decoding="async"></p>
+<p><img src="/img/image-20261101154630039.webp" alt="image-20261101154630039" referrerpolicy="no-referrer" loading="lazy" decoding="async"></p>
 <p>然后两次inspect泄露两个块的头，拿到leak</p>
-<p><img src="/img/image-20261101155534394.webp" alt="image-20261101155534394"></p>
-<p><img src="/img/image-20261101160135892.webp" alt="image-20261101160135892"></p>
+<p><img src="/img/image-20261101155534394.webp" alt="image-20261101155534394" referrerpolicy="no-referrer" loading="lazy" decoding="async"></p>
+<p><img src="/img/image-20261101160135892.webp" alt="image-20261101160135892" referrerpolicy="no-referrer" loading="lazy" decoding="async"></p>
 <p>然后类似栈迁移，这里是虚表迁移，随便找一个可写且不会变动的区域，写后门函数的地址（将其作为虚表第0项，此题也就是代替虚函数Addison::advertise的地址），这里往第二个块的pitch区域里写了</p>
 <p>此时这块区域还不是真的虚表</p>
-<p><img src="/img/image-20261101160209041.webp" alt="image-20261101160209041"></p>
+<p><img src="/img/image-20261101160209041.webp" alt="image-20261101160209041" referrerpolicy="no-referrer" loading="lazy" decoding="async"></p>
 <p>通过上面的溢出，将第二个块的vptr指向这个假虚表，此时就狸猫换太子了</p>
-<p><img src="/img/image-20261101160331841.webp" alt="image-20261101160331841"></p>
+<p><img src="/img/image-20261101160331841.webp" alt="image-20261101160331841" referrerpolicy="no-referrer" loading="lazy" decoding="async"></p>
 <p>然后通过advertise触发这个假的虚函数地址，也就是后门地址</p>
 <blockquote>
 <p>这里还有两种方法实现：<span class="blog-psw" title="你知道的太多了">ai给出的方案，我没有去尝试以及动调</span></p>
 <ol>
 <li>
 <p>覆盖 <code>fwrite@got = system</code>，类似上一道堆题</p>
-<div class="code-block-wrapper" data-lang="INI" data-pagefind-ignore="all"><div class="code-toolbar"><div class="code-toolbar-left"><button type="button" class="code-collapse-btn" aria-label="折叠或展开代码块" title="折叠 / 展开">▾</button><span class="code-lang-label">INI</span></div><button type="button" class="code-copy-btn" aria-label="复制代码" title="复制代码">复制</button></div><div class="code-body"><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="ini" data-pagefind-ignore="all"><code><span class="line"><span style="color:#E1E4E8">hire A</span></span>
+<div class="code-block-wrapper" data-lang="INI" data-pagefind-ignore="all"><div class="code-toolbar"><div class="code-toolbar-left"><span class="code-mac-dots" aria-hidden="true"><i class="dot-red"></i><i class="dot-yellow"></i><i class="dot-green"></i></span><span class="code-lang-label">INI</span></div><div class="code-toolbar-right"><button type="button" class="code-copy-btn" aria-label="复制代码" title="复制代码"><svg class="icon-copy" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg><svg class="icon-check" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg><span class="code-copy-label">复制</span></button><button type="button" class="code-collapse-btn" aria-label="折叠或展开代码块" title="折叠 / 展开"><svg class="icon-chevron" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button></div></div><div class="code-body"><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="ini" data-pagefind-ignore="all"><code><span class="line"><span style="color:#E1E4E8">hire A</span></span>
 <span class="line"><span style="color:#E1E4E8">hire B</span></span>
 <span class="line"><span style="color:#E1E4E8">inspect A      → PIE + 堆地址</span></span>
 <span class="line"><span style="color:#E1E4E8">inspect B      → 确认布局</span></span>
@@ -477,13 +477,13 @@
 <li>
 <p>假虚表 + <code>setcontext</code></p>
 <p>虚表劫持思路和有后门时一样，但假虚表第 0 项填 <strong><code>setcontext + 61</code></strong>（glibc 2.29+ 的经典 gadget）：</p>
-<div class="code-block-wrapper" data-lang="PLAINTEXT" data-pagefind-ignore="all"><div class="code-toolbar"><div class="code-toolbar-left"><button type="button" class="code-collapse-btn" aria-label="折叠或展开代码块" title="折叠 / 展开">▾</button><span class="code-lang-label">PLAINTEXT</span></div><button type="button" class="code-copy-btn" aria-label="复制代码" title="复制代码">复制</button></div><div class="code-body"><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext" data-pagefind-ignore="all"><code><span class="line"><span>advertise → call [objB->vtable] → setcontext+61(rdi = objB)</span></span></code></pre></div></div>
+<div class="code-block-wrapper" data-lang="Text" data-pagefind-ignore="all"><div class="code-toolbar"><div class="code-toolbar-left"><span class="code-mac-dots" aria-hidden="true"><i class="dot-red"></i><i class="dot-yellow"></i><i class="dot-green"></i></span><span class="code-lang-label">Text</span></div><div class="code-toolbar-right"><button type="button" class="code-copy-btn" aria-label="复制代码" title="复制代码"><svg class="icon-copy" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg><svg class="icon-check" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg><span class="code-copy-label">复制</span></button><button type="button" class="code-collapse-btn" aria-label="折叠或展开代码块" title="折叠 / 展开"><svg class="icon-chevron" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button></div></div><div class="code-body"><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext" data-pagefind-ignore="all"><code><span class="line"><span>advertise → call [objB->vtable] → setcontext+61(rdi = objB)</span></span></code></pre></div></div>
 <p><code>setcontext</code> 会从 <code>rdi</code> 偏移处恢复一整套寄存器（典型偏移）：</p>
-<div class="code-block-wrapper" data-lang="PLAINTEXT" data-pagefind-ignore="all"><div class="code-toolbar"><div class="code-toolbar-left"><button type="button" class="code-collapse-btn" aria-label="折叠或展开代码块" title="折叠 / 展开">▾</button><span class="code-lang-label">PLAINTEXT</span></div><button type="button" class="code-copy-btn" aria-label="复制代码" title="复制代码">复制</button></div><div class="code-body"><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext" data-pagefind-ignore="all"><code><span class="line"><span>[rdi+0x68] → rdi    ← 填 "/bin/sh" 的地址</span></span>
+<div class="code-block-wrapper" data-lang="Text" data-pagefind-ignore="all"><div class="code-toolbar"><div class="code-toolbar-left"><span class="code-mac-dots" aria-hidden="true"><i class="dot-red"></i><i class="dot-yellow"></i><i class="dot-green"></i></span><span class="code-lang-label">Text</span></div><div class="code-toolbar-right"><button type="button" class="code-copy-btn" aria-label="复制代码" title="复制代码"><svg class="icon-copy" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg><svg class="icon-check" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg><span class="code-copy-label">复制</span></button><button type="button" class="code-collapse-btn" aria-label="折叠或展开代码块" title="折叠 / 展开"><svg class="icon-chevron" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button></div></div><div class="code-body"><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext" data-pagefind-ignore="all"><code><span class="line"><span>[rdi+0x68] → rdi    ← 填 "/bin/sh" 的地址</span></span>
 <span class="line"><span>[rdi+0xA0] → rsp    ← 填一个可用的栈地址（或指向 ROP 链）</span></span>
 <span class="line"><span>[rdi+0xA8] → rip    ← 填 system</span></span></code></pre></div></div>
 <p><code>objB</code> 只有 0x18 字节装不下，<strong>但 <code>rdi+0xA0</code> 落在紧跟其后的 <code>bufB</code> 里</strong>——给 B 用一张大卡（cap ≥ 0x90），整个 ucontext 都在可控区内：</p>
-<div class="code-block-wrapper" data-lang="PLAINTEXT" data-pagefind-ignore="all"><div class="code-toolbar"><div class="code-toolbar-left"><button type="button" class="code-collapse-btn" aria-label="折叠或展开代码块" title="折叠 / 展开">▾</button><span class="code-lang-label">PLAINTEXT</span></div><button type="button" class="code-copy-btn" aria-label="复制代码" title="复制代码">复制</button></div><div class="code-body"><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext" data-pagefind-ignore="all"><code><span class="line"><span>   objB (rdi)              bufB (大卡)</span></span>
+<div class="code-block-wrapper" data-lang="Text" data-pagefind-ignore="all"><div class="code-toolbar"><div class="code-toolbar-left"><span class="code-mac-dots" aria-hidden="true"><i class="dot-red"></i><i class="dot-yellow"></i><i class="dot-green"></i></span><span class="code-lang-label">Text</span></div><div class="code-toolbar-right"><button type="button" class="code-copy-btn" aria-label="复制代码" title="复制代码"><svg class="icon-copy" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg><svg class="icon-check" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg><span class="code-copy-label">复制</span></button><button type="button" class="code-collapse-btn" aria-label="折叠或展开代码块" title="折叠 / 展开"><svg class="icon-chevron" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button></div></div><div class="code-body"><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="plaintext" data-pagefind-ignore="all"><code><span class="line"><span>   objB (rdi)              bufB (大卡)</span></span>
 <span class="line"><span>┌───────────┬─────────────┬──────────────────────────┐</span></span>
 <span class="line"><span>│fake_vtable│ pitch       │ ...  [+0x68]=binsh       │</span></span>
 <span class="line"><span>│   ──→     │             │      [+0xA0]=rsp         │</span></span>

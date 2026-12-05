@@ -22,7 +22,7 @@
 <h3 id="信息收集">信息收集</h3>
 <p>老样子 先 nmap 扫下</p>
 <p>有 22 和 80</p>
-<p><img src="/img/image-20221020162838813.webp" alt="image-20221020162838813"></p>
+<p><img src="/img/image-20221020162838813.webp" alt="image-20221020162838813" referrerpolicy="no-referrer" loading="lazy" decoding="async"></p>
 <p>然后将域名加入 hosts</p>
 <p>子域名扫描</p>
 <p>可以使用 gobuster 或各种 fuzz 工具如 wfuzz</p>
@@ -43,36 +43,36 @@
 <p>然后进入之前扫到的那个子域名尝试登陆，成功</p>
 <p>又是 htb 经典频道页面</p>
 <p>翻找后发现</p>
-<p><img src="/img/image-20221020204113936-16662696771111.webp" alt="image-20221020204113936"></p>
+<p><img src="/img/image-20221020204113936-16662696771111.webp" alt="image-20221020204113936" referrerpolicy="no-referrer" loading="lazy" decoding="async"></p>
 <p>尝试使用 ssh 连接</p>
 <p>password:Sh0ppyBest@pp!</p>
-<p><img src="/img/image-20221020203942821.webp" alt="image-20221020203942821"></p>
+<p><img src="/img/image-20221020203942821.webp" alt="image-20221020203942821" referrerpolicy="no-referrer" loading="lazy" decoding="async"></p>
 <p>user get√</p>
 <h3 id="root">root</h3>
 <p>ssh 进入后 ls 发现已经有老哥把经典 linepeas 传进去了</p>
 <p>开跑！</p>
 <p>然后爆出一堆 cve 先放一边</p>
 <p>还在后面看到一些 password 字段的文件去看看</p>
-<p><img src="/img/image-20221020205247703.webp" alt="image-20221020205247703"></p>
-<p><img src="/img/image-20221020210747666.webp" alt="image-20221020210747666"></p>
+<p><img src="/img/image-20221020205247703.webp" alt="image-20221020205247703" referrerpolicy="no-referrer" loading="lazy" decoding="async"></p>
+<p><img src="/img/image-20221020210747666.webp" alt="image-20221020210747666" referrerpolicy="no-referrer" loading="lazy" decoding="async"></p>
 <p>password:Sample</p>
 <p>调用下密码管理器</p>
-<p><img src="/img/image-20221020210823274.webp" alt="image-20221020210823274"></p>
+<p><img src="/img/image-20221020210823274.webp" alt="image-20221020210823274" referrerpolicy="no-referrer" loading="lazy" decoding="async"></p>
 <p>再次使用 ssh 登录 deploy 账户</p>
 <p>进入后又没啥思路了</p>
 <p>准备走 cve 了</p>
 <p>走前看了眼 wp</p>
 <p>发现聊天页下面还有段话</p>
-<p><img src="/img/image-20221020211115093.webp" alt="image-20221020211115093"></p>
+<p><img src="/img/image-20221020211115093.webp" alt="image-20221020211115093" referrerpolicy="no-referrer" loading="lazy" decoding="async"></p>
 <p>发现 docker 部署尝试 docker 提权</p>
-<div class="code-block-wrapper" data-lang="SHELL" data-pagefind-ignore="all"><div class="code-toolbar"><div class="code-toolbar-left"><button type="button" class="code-collapse-btn" aria-label="折叠或展开代码块" title="折叠 / 展开">▾</button><span class="code-lang-label">SHELL</span></div><button type="button" class="code-copy-btn" aria-label="复制代码" title="复制代码">复制</button></div><div class="code-body"><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="shell" data-pagefind-ignore="all"><code><span class="line"><span style="color:#B392F0">docker</span><span style="color:#9ECBFF"> run</span><span style="color:#79B8FF"> -v</span><span style="color:#9ECBFF"> /:/mnt</span><span style="color:#79B8FF"> --rm</span><span style="color:#79B8FF"> -it</span><span style="color:#9ECBFF"> alpine</span><span style="color:#9ECBFF"> chroot</span><span style="color:#9ECBFF"> /mnt</span><span style="color:#9ECBFF"> sh</span></span></code></pre></div></div>
-<p><img src="/img/image-20221020211249861.webp" alt="image-20221020211249861"></p>
+<div class="code-block-wrapper" data-lang="Shell" data-pagefind-ignore="all"><div class="code-toolbar"><div class="code-toolbar-left"><span class="code-mac-dots" aria-hidden="true"><i class="dot-red"></i><i class="dot-yellow"></i><i class="dot-green"></i></span><span class="code-lang-label">Shell</span></div><div class="code-toolbar-right"><button type="button" class="code-copy-btn" aria-label="复制代码" title="复制代码"><svg class="icon-copy" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg><svg class="icon-check" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg><span class="code-copy-label">复制</span></button><button type="button" class="code-collapse-btn" aria-label="折叠或展开代码块" title="折叠 / 展开"><svg class="icon-chevron" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg></button></div></div><div class="code-body"><pre class="astro-code github-dark" style="background-color:#24292e;color:#e1e4e8; overflow-x: auto;" tabindex="0" data-language="shell" data-pagefind-ignore="all"><code><span class="line"><span style="color:#B392F0">docker</span><span style="color:#9ECBFF"> run</span><span style="color:#79B8FF"> -v</span><span style="color:#9ECBFF"> /:/mnt</span><span style="color:#79B8FF"> --rm</span><span style="color:#79B8FF"> -it</span><span style="color:#9ECBFF"> alpine</span><span style="color:#9ECBFF"> chroot</span><span style="color:#9ECBFF"> /mnt</span><span style="color:#9ECBFF"> sh</span></span></code></pre></div></div>
+<p><img src="/img/image-20221020211249861.webp" alt="image-20221020211249861" referrerpolicy="no-referrer" loading="lazy" decoding="async"></p>
 <p>其实后来想想 linpeas 里出现了提示</p>
-<p><img src="/img/image-20221020211920140.webp" alt="image-20221020211920140"></p>
+<p><img src="/img/image-20221020211920140.webp" alt="image-20221020211920140" referrerpolicy="no-referrer" loading="lazy" decoding="async"></p>
 <p>deplay 在 root 权限的 docker 组里，当时要是细看的话应该也能想到</p>
 <p>后面跟着 wp 做 cve 也懒得去试了</p>
 <p>最后给师傅们留下截图</p>
-<p><img src="/img/image-20221020212137224.webp" alt="image-20221020212137224"></p>
+<p><img src="/img/image-20221020212137224.webp" alt="image-20221020212137224" referrerpolicy="no-referrer" loading="lazy" decoding="async"></p>
 <p>这回 cve 都没用，给个简单低评吧~</p> </div> </div> <!-- 标签列表 --> <div class="mt-8 pt-5 border-t border-[var(--border-subtle)] flex flex-wrap items-center gap-2" data-pagefind-ignore="all"> <svg width="1em" height="1em" viewBox="0 0 24 24" class="w-4 h-4 text-[var(--primary)]" data-icon="lucide:tags">   <use href="#ai:lucide:tags"></use>  </svg> <a href="/tags/web/" class="px-3 py-1 rounded-full text-xs font-medium bg-[var(--primary-soft)] text-[var(--primary-hover)] hover:bg-[var(--primary)] hover:text-white transition-colors">
 #web </a><a href="/tags/htb-Shoppy/" class="px-3 py-1 rounded-full text-xs font-medium bg-[var(--primary-soft)] text-[var(--primary-hover)] hover:bg-[var(--primary)] hover:text-white transition-colors">
 #htb-Shoppy </a><a href="/tags/HackTheBox/" class="px-3 py-1 rounded-full text-xs font-medium bg-[var(--primary-soft)] text-[var(--primary-hover)] hover:bg-[var(--primary)] hover:text-white transition-colors">
