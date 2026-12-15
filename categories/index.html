@@ -1,4 +1,180 @@
-<!DOCTYPE html><html lang="zh-CN"> <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="referrer" content="no-referrer"><title>文章分类 | s1rius&#39; space</title><meta name="description" content="按分类浏览全部文章"><meta name="keywords" content="s1rius, sec, ctf, web, technology"><meta name="author" content="s1rius"><link rel="canonical" href="https://blog.s1rius.space/categories/"><link rel="icon" href="/img/custom/avatar.ico"><!-- 站长验证 Meta（Google / Bing / Baidu，零性能开销） --><meta name="google-site-verification" content="PhNm04OAt29b44VWOP0BiUatmAjYjyc9ao7CcqQO4rY"><meta name="msvalidate.01" content="6994F478B9346FDEB76593EE5F53A3EB"><meta name="baidu-site-verification" content="codeva-vJwbeCTTAZ"><!-- Open Graph / Twitter --><meta property="og:type" content="website"><meta property="og:title" content="文章分类 | s1rius' space"><meta property="og:description" content="按分类浏览全部文章"><meta property="og:url" content="https://blog.s1rius.space/categories/"><meta property="og:image" content="https://blog.s1rius.space/img/custom/avatar.webp"><meta property="og:site_name" content="s1rius' space"><meta name="twitter:card" content="summary_large_image"><!-- RSS / Atom & Sitemap 自动发现 --><link rel="alternate" type="application/atom+xml" title="s1rius' space" href="/atom.xml"><link rel="sitemap" href="/sitemap.xml"><!-- 唯一第三方静态 CDN 预连接：cdn.bili33.top --><link rel="preconnect" href="https://cdn.bili33.top" crossorigin><link rel="dns-prefetch" href="https://cdn.bili33.top"><!-- 手写中文字体 WOFF2 分级分片（英文数字标点 10KB 优先预加载 + 一级汉字整包 + 二/三级按需分块） --><link rel="preload" href="/fonts/xingshu/tier0-basic.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/fonts/xingshu/result.css" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="/fonts/xingshu/result.css"></noscript><!-- 按需加载 KaTeX 样式（仅启用数学公式的文章页） --><!-- 结构化数据 JSON-LD --><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"s1rius' space","description":"按分类浏览全部文章","url":"https://blog.s1rius.space"}</script><!-- 防首屏主题闪烁（默认日间模式，仅用户主动切换暗黑模式后记住偏好） --><script>
+<!DOCTYPE html><html lang="zh-CN"> <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="referrer" content="no-referrer"><title>文章分类 | s1rius&#39; space</title><meta name="description" content="按分类浏览全部文章"><meta name="keywords" content="s1rius, sec, ctf, web, technology"><meta name="author" content="s1rius"><link rel="canonical" href="https://blog.s1rius.space/categories/"><link rel="icon" href="/img/custom/avatar.ico"><!-- 站长验证 Meta（Google / Bing / Baidu，零性能开销） --><meta name="google-site-verification" content="PhNm04OAt29b44VWOP0BiUatmAjYjyc9ao7CcqQO4rY"><meta name="msvalidate.01" content="6994F478B9346FDEB76593EE5F53A3EB"><meta name="baidu-site-verification" content="codeva-vJwbeCTTAZ"><!-- Open Graph / Twitter --><meta property="og:type" content="website"><meta property="og:title" content="文章分类 | s1rius' space"><meta property="og:description" content="按分类浏览全部文章"><meta property="og:url" content="https://blog.s1rius.space/categories/"><meta property="og:image" content="https://blog.s1rius.space/img/custom/avatar.webp"><meta property="og:site_name" content="s1rius' space"><meta name="twitter:card" content="summary_large_image"><!-- RSS / Atom & Sitemap 自动发现 --><link rel="alternate" type="application/atom+xml" title="s1rius' space" href="/atom.xml"><link rel="sitemap" href="/sitemap.xml"><!-- 多 CDN 预连接：主 cdn.bili33.top + 备 fastly.jsdelivr.net --><link rel="preconnect" href="https://cdn.bili33.top" crossorigin><link rel="dns-prefetch" href="https://cdn.bili33.top"><link rel="dns-prefetch" href="https://fastly.jsdelivr.net"><!-- 手写中文字体 WOFF2 分级分片（英文数字标点 10KB 优先预加载 + 一级汉字整包 + 二/三级按需分块） --><link rel="preload" href="/fonts/xingshu/tier0-basic.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/fonts/xingshu/result.css" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="/fonts/xingshu/result.css"></noscript><!-- 多 CDN 自动容灾加载器（主 CDN 429/断网/超时自动切备，并在当前会话记忆失效源避免重复等待） --><script>
+      (function () {
+        if (window.__loadCdnScript) return;
+        const STORAGE_KEY = 'blog-cdn-failed-origins';
+        const failedOrigins = new Set();
+        try {
+          const saved = JSON.parse(sessionStorage.getItem(STORAGE_KEY) || '[]');
+          if (Array.isArray(saved)) saved.forEach((o) => typeof o === 'string' && failedOrigins.add(o));
+        } catch {}
+
+        const getOrigin = (url) => {
+          try {
+            return new URL(url, window.location.origin).origin;
+          } catch {
+            return '';
+          }
+        };
+
+        const markFailed = (url) => {
+          const origin = getOrigin(url);
+          if (!origin || origin === window.location.origin) return;
+          failedOrigins.add(origin);
+          try {
+            sessionStorage.setItem(STORAGE_KEY, JSON.stringify(Array.from(failedOrigins)));
+          } catch {}
+        };
+
+        const sortCandidates = (urls) => {
+          const list = Array.isArray(urls) ? urls.filter(Boolean) : [urls].filter(Boolean);
+          const healthy = list.filter((u) => !failedOrigins.has(getOrigin(u)));
+          const failed = list.filter((u) => failedOrigins.has(getOrigin(u)));
+          return healthy.concat(failed);
+        };
+
+        window.__fallbackLink = function (linkEl) {
+          if (!linkEl || linkEl.dataset.cdnLoaded === '1') return;
+          const currentHref = linkEl.getAttribute('href') || '';
+          if (currentHref) markFailed(currentHref);
+          let queue = [];
+          try {
+            queue = JSON.parse(linkEl.dataset.cdnFallbacks || '[]');
+          } catch {}
+          const next = queue.shift();
+          linkEl.dataset.cdnFallbacks = JSON.stringify(queue);
+          if (next) {
+            linkEl.href = next;
+          } else {
+            linkEl.onerror = null;
+          }
+        };
+
+        // 兜底监听静态 <link data-cdn-fallbacks>：若主源已记录失效则立即切源，或 5 秒未加载完成自动切源
+        const watchStaticLinks = () => {
+          document.querySelectorAll('link[data-cdn-fallbacks]').forEach((el) => {
+            if (el.dataset.cdnLoaded === '1' || el.dataset.cdnWatched === '1') return;
+            el.dataset.cdnWatched = '1';
+            const href = el.getAttribute('href') || '';
+            if (href && failedOrigins.has(getOrigin(href))) {
+              window.__fallbackLink(el);
+            }
+            window.setTimeout(() => {
+              if (el.isConnected && el.dataset.cdnLoaded !== '1') {
+                window.__fallbackLink(el);
+              }
+            }, 5000);
+          });
+        };
+        document.addEventListener('DOMContentLoaded', watchStaticLinks);
+        document.addEventListener('astro:page-load', watchStaticLinks);
+
+        const scriptCache = new Map();
+        window.__loadCdnScript = function (urls, timeoutMs) {
+          const ordered = sortCandidates(urls);
+          const cacheKey = ordered.slice().sort().join('|');
+          if (scriptCache.has(cacheKey)) return scriptCache.get(cacheKey);
+
+          const ms = typeof timeoutMs === 'number' ? timeoutMs : 5000;
+          const tryAt = (idx) =>
+            new Promise((resolve, reject) => {
+              if (idx >= ordered.length) {
+                reject(new Error('All CDN candidates failed'));
+                return;
+              }
+              const src = ordered[idx];
+              const s = document.createElement('script');
+              s.src = src;
+              s.async = true;
+              let settled = false;
+              const timer = window.setTimeout(() => {
+                if (settled) return;
+                settled = true;
+                s.remove();
+                markFailed(src);
+                tryAt(idx + 1).then(resolve, reject);
+              }, ms);
+              s.onload = () => {
+                if (settled) return;
+                settled = true;
+                clearTimeout(timer);
+                resolve(src);
+              };
+              s.onerror = () => {
+                if (settled) return;
+                settled = true;
+                clearTimeout(timer);
+                s.remove();
+                markFailed(src);
+                tryAt(idx + 1).then(resolve, reject);
+              };
+              document.head.appendChild(s);
+            });
+
+          const p = tryAt(0).catch((err) => {
+            scriptCache.delete(cacheKey);
+            throw err;
+          });
+          scriptCache.set(cacheKey, p);
+          return p;
+        };
+
+        const cssCache = new Map();
+        window.__loadCdnCss = function (urls, markerAttr, timeoutMs) {
+          const ordered = sortCandidates(urls);
+          const cacheKey = ordered.slice().sort().join('|');
+          if (cssCache.has(cacheKey)) return cssCache.get(cacheKey);
+
+          const ms = typeof timeoutMs === 'number' ? timeoutMs : 5000;
+          const tryAt = (idx) =>
+            new Promise((resolve, reject) => {
+              if (idx >= ordered.length) {
+                reject(new Error('All CSS CDN candidates failed'));
+                return;
+              }
+              const href = ordered[idx];
+              const existing = document.querySelector(`link[rel="stylesheet"][href="${href}"]`);
+              if (existing) {
+                resolve(href);
+                return;
+              }
+              const link = document.createElement('link');
+              link.rel = 'stylesheet';
+              link.href = href;
+              if (markerAttr) link.setAttribute(markerAttr, '1');
+              let settled = false;
+              const timer = window.setTimeout(() => {
+                if (settled) return;
+                settled = true;
+                link.remove();
+                markFailed(href);
+                tryAt(idx + 1).then(resolve, reject);
+              }, ms);
+              link.onload = () => {
+                if (settled) return;
+                settled = true;
+                clearTimeout(timer);
+                resolve(href);
+              };
+              link.onerror = () => {
+                if (settled) return;
+                settled = true;
+                clearTimeout(timer);
+                link.remove();
+                markFailed(href);
+                tryAt(idx + 1).then(resolve, reject);
+              };
+              document.head.appendChild(link);
+            });
+
+          const p = tryAt(0).catch((err) => {
+            cssCache.delete(cacheKey);
+            throw err;
+          });
+          cssCache.set(cacheKey, p);
+          return p;
+        };
+      })();
+    </script><!-- 按需加载 KaTeX 样式（仅启用数学公式的文章页，主 CDN 失败或超时自动切备） --><!-- 结构化数据 JSON-LD --><script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"s1rius' space","description":"按分类浏览全部文章","url":"https://blog.s1rius.space"}</script><!-- 防首屏主题闪烁（默认日间模式，仅用户主动切换暗黑模式后记住偏好） --><script>
       (function () {
         const applyTheme = () => {
           const saved = localStorage.getItem('blog-theme');
@@ -73,41 +249,36 @@ ESC
             <div class="font-semibold text-sm text-[var(--text-main)]">${n.meta?.title||n.url}</div>
             <p class="mt-1 text-xs text-[var(--text-secondary)] line-clamp-2 [&_mark]:bg-[var(--primary)] [&_mark]:text-white [&_mark]:px-1 [&_mark]:rounded">${n.excerpt}</p>
           </a>
-        `).join(""),r.querySelectorAll("a").forEach(n=>{n.addEventListener("click",c,{once:!0})})},d=(e="")=>{t.classList.remove("hidden"),t.classList.add("flex"),x(),e&&(o.value=e,m(e)),setTimeout(()=>o.focus(),30)};window.openBlogSearch=d,document.querySelectorAll("[data-open-search]").forEach(e=>{e.addEventListener("click",()=>d(),{signal:a})}),h?.addEventListener("click",c,{signal:a}),g?.addEventListener("click",c,{signal:a});let p;o.addEventListener("input",()=>{clearTimeout(p),p=window.setTimeout(()=>m(o.value),160)},{signal:a}),window.addEventListener("keydown",e=>{(e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="k"?(e.preventDefault(),t.classList.contains("hidden")?d():c()):e.key==="Escape"&&!t.classList.contains("hidden")&&c()},{signal:a})}document.addEventListener("astro:page-load",y);</script> <div id="blog-lightbox" class="fixed inset-0 z-[110] hidden items-center justify-center bg-black/85 backdrop-blur-sm p-4 select-none" role="dialog" aria-modal="true" aria-label="图片预览"> <button id="lb-close" type="button" aria-label="关闭预览" class="fixed top-4 right-4 z-20 w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center cursor-pointer transition-colors"> <svg width="1em" height="1em" viewBox="0 0 24 24" class="w-5 h-5" data-icon="lucide:x">   <use href="#ai:lucide:x"></use>  </svg> </button> <button id="lb-prev" type="button" aria-label="上一张" class="fixed left-4 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center cursor-pointer transition-colors"> <svg width="1em" height="1em" viewBox="0 0 24 24" class="w-5 h-5" data-icon="lucide:chevron-left">   <symbol id="ai:lucide:chevron-left"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m15 18l-6-6l6-6"/></symbol><use href="#ai:lucide:chevron-left"></use>  </svg> </button> <button id="lb-next" type="button" aria-label="下一张" class="fixed right-4 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center cursor-pointer transition-colors"> <svg width="1em" height="1em" viewBox="0 0 24 24" class="w-5 h-5" data-icon="lucide:chevron-right">   <symbol id="ai:lucide:chevron-right"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m9 18l6-6l-6-6"/></symbol><use href="#ai:lucide:chevron-right"></use>  </svg> </button> <figure class="max-w-[92vw] max-h-[88vh] flex flex-col items-center gap-2"> <img id="lb-img" src="" alt="" class="max-w-full max-h-[82vh] object-contain rounded-lg shadow-2xl transition-transform duration-200"> <figcaption id="lb-caption" class="text-xs sm:text-sm text-white/80 text-center max-w-xl truncate"></figcaption> </figure> </div> <script type="module">let c=null;function f(){c?.abort(),c=new AbortController;const{signal:o}=c,l=document.getElementById("blog-lightbox"),i=document.getElementById("lb-img"),a=document.getElementById("lb-caption"),g=document.getElementById("lb-prev"),m=document.getElementById("lb-next"),u=document.getElementById("lb-close");if(!l||!i)return;let e=[],n=0;const r=()=>{const t=e[n];t&&(i.src=t.currentSrc||t.src,i.alt=t.alt||"",a&&(a.textContent=t.alt||`${n+1} / ${e.length}`),g?.classList.toggle("hidden",e.length<=1),m?.classList.toggle("hidden",e.length<=1))},s=()=>{l.classList.add("hidden"),l.classList.remove("flex")},h=()=>{Array.from(document.querySelectorAll(".article-prose img, [data-lightbox-img]")).forEach(d=>{d.dataset.lbBound!=="1"&&(d.dataset.lbBound="1",d.addEventListener("click",b=>{b.preventDefault(),e=Array.from(document.querySelectorAll(".article-prose img, [data-lightbox-img]")),n=Math.max(0,e.indexOf(d)),r(),l.classList.remove("hidden"),l.classList.add("flex")},{signal:o}))})};window.rebindBlogLightbox=h,h(),g?.addEventListener("click",t=>{t.stopPropagation(),n=(n-1+e.length)%e.length,r()},{signal:o}),m?.addEventListener("click",t=>{t.stopPropagation(),n=(n+1)%e.length,r()},{signal:o}),u?.addEventListener("click",s,{signal:o}),l.addEventListener("click",t=>{t.target===l&&s()},{signal:o}),window.addEventListener("keydown",t=>{l.classList.contains("hidden")||(t.key==="Escape"&&s(),t.key==="ArrowLeft"&&e.length>1&&(n=(n-1+e.length)%e.length,r()),t.key==="ArrowRight"&&e.length>1&&(n=(n+1)%e.length,r()))},{signal:o})}document.addEventListener("astro:page-load",f);</script> <div id="persistent-music-root" data-astro-transition-persist="aplayer-persist"><div class="aplayer no-destroy aplayer-fixed aplayer-withlist" data-id="7783506601" data-server="netease" data-type="playlist" data-fixed="true" data-mutex="true" data-mini="true" data-listfolded="true" data-order="random" data-loop="all" data-preload="none" data-theme="#49b1f5" data-volume="0.5"></div></div><script>(function(){const aplayerCss = "https://cdn.bili33.top/npm/aplayer@latest/dist/APlayer.min.css";
-const aplayerJs = "https://cdn.bili33.top/npm/aplayer@latest/dist/APlayer.min.js";
-const metingJs = "/custom/Meting.min.js";
+        `).join(""),r.querySelectorAll("a").forEach(n=>{n.addEventListener("click",c,{once:!0})})},d=(e="")=>{t.classList.remove("hidden"),t.classList.add("flex"),x(),e&&(o.value=e,m(e)),setTimeout(()=>o.focus(),30)};window.openBlogSearch=d,document.querySelectorAll("[data-open-search]").forEach(e=>{e.addEventListener("click",()=>d(),{signal:a})}),h?.addEventListener("click",c,{signal:a}),g?.addEventListener("click",c,{signal:a});let p;o.addEventListener("input",()=>{clearTimeout(p),p=window.setTimeout(()=>m(o.value),160)},{signal:a}),window.addEventListener("keydown",e=>{(e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="k"?(e.preventDefault(),t.classList.contains("hidden")?d():c()):e.key==="Escape"&&!t.classList.contains("hidden")&&c()},{signal:a})}document.addEventListener("astro:page-load",y);</script> <div id="blog-lightbox" class="fixed inset-0 z-[110] hidden items-center justify-center bg-black/85 backdrop-blur-sm p-4 select-none" role="dialog" aria-modal="true" aria-label="图片预览"> <button id="lb-close" type="button" aria-label="关闭预览" class="fixed top-4 right-4 z-20 w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center cursor-pointer transition-colors"> <svg width="1em" height="1em" viewBox="0 0 24 24" class="w-5 h-5" data-icon="lucide:x">   <use href="#ai:lucide:x"></use>  </svg> </button> <button id="lb-prev" type="button" aria-label="上一张" class="fixed left-4 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center cursor-pointer transition-colors"> <svg width="1em" height="1em" viewBox="0 0 24 24" class="w-5 h-5" data-icon="lucide:chevron-left">   <symbol id="ai:lucide:chevron-left"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m15 18l-6-6l6-6"/></symbol><use href="#ai:lucide:chevron-left"></use>  </svg> </button> <button id="lb-next" type="button" aria-label="下一张" class="fixed right-4 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center cursor-pointer transition-colors"> <svg width="1em" height="1em" viewBox="0 0 24 24" class="w-5 h-5" data-icon="lucide:chevron-right">   <symbol id="ai:lucide:chevron-right"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m9 18l6-6l-6-6"/></symbol><use href="#ai:lucide:chevron-right"></use>  </svg> </button> <figure class="max-w-[92vw] max-h-[88vh] flex flex-col items-center gap-2"> <img id="lb-img" src="" alt="" class="max-w-full max-h-[82vh] object-contain rounded-lg shadow-2xl transition-transform duration-200"> <figcaption id="lb-caption" class="text-xs sm:text-sm text-white/80 text-center max-w-xl truncate"></figcaption> </figure> </div> <script type="module">let c=null;function f(){c?.abort(),c=new AbortController;const{signal:o}=c,l=document.getElementById("blog-lightbox"),i=document.getElementById("lb-img"),a=document.getElementById("lb-caption"),g=document.getElementById("lb-prev"),m=document.getElementById("lb-next"),u=document.getElementById("lb-close");if(!l||!i)return;let e=[],n=0;const r=()=>{const t=e[n];t&&(i.src=t.currentSrc||t.src,i.alt=t.alt||"",a&&(a.textContent=t.alt||`${n+1} / ${e.length}`),g?.classList.toggle("hidden",e.length<=1),m?.classList.toggle("hidden",e.length<=1))},s=()=>{l.classList.add("hidden"),l.classList.remove("flex")},h=()=>{Array.from(document.querySelectorAll(".article-prose img, [data-lightbox-img]")).forEach(d=>{d.dataset.lbBound!=="1"&&(d.dataset.lbBound="1",d.addEventListener("click",b=>{b.preventDefault(),e=Array.from(document.querySelectorAll(".article-prose img, [data-lightbox-img]")),n=Math.max(0,e.indexOf(d)),r(),l.classList.remove("hidden"),l.classList.add("flex")},{signal:o}))})};window.rebindBlogLightbox=h,h(),g?.addEventListener("click",t=>{t.stopPropagation(),n=(n-1+e.length)%e.length,r()},{signal:o}),m?.addEventListener("click",t=>{t.stopPropagation(),n=(n+1)%e.length,r()},{signal:o}),u?.addEventListener("click",s,{signal:o}),l.addEventListener("click",t=>{t.target===l&&s()},{signal:o}),window.addEventListener("keydown",t=>{l.classList.contains("hidden")||(t.key==="Escape"&&s(),t.key==="ArrowLeft"&&e.length>1&&(n=(n-1+e.length)%e.length,r()),t.key==="ArrowRight"&&e.length>1&&(n=(n+1)%e.length,r()))},{signal:o})}document.addEventListener("astro:page-load",f);</script> <div id="persistent-music-root" data-astro-transition-persist="aplayer-persist"><div class="aplayer no-destroy aplayer-fixed aplayer-withlist" data-id="7783506601" data-server="netease" data-type="playlist" data-fixed="true" data-mutex="true" data-mini="true" data-listfolded="true" data-order="random" data-loop="all" data-preload="none" data-theme="#49b1f5" data-volume="0.5"></div></div><script>(function(){const aplayerCss = ["https://cdn.bili33.top/npm/aplayer@latest/dist/APlayer.min.css","https://fastly.jsdelivr.net/npm/aplayer@latest/dist/APlayer.min.css","https://unpkg.com/aplayer@latest/dist/APlayer.min.css"];
+const aplayerJs = ["https://cdn.bili33.top/npm/aplayer@latest/dist/APlayer.min.js","https://fastly.jsdelivr.net/npm/aplayer@latest/dist/APlayer.min.js","https://unpkg.com/aplayer@latest/dist/APlayer.min.js"];
+const metingJs = ["/custom/Meting.min.js"];
 const enabled = true;
 
   (function () {
     if (!enabled || window.__blogAplayerLoaded) return;
     window.__blogAplayerLoaded = true;
 
-    const loadScript = (src) =>
-      new Promise((resolve, reject) => {
-        const s = document.createElement('script');
-        s.src = src;
-        s.async = true;
-        s.onload = resolve;
-        s.onerror = reject;
-        document.body.appendChild(s);
-      });
+    let activeAplayerCss = Array.isArray(aplayerCss) ? aplayerCss[0] : aplayerCss;
 
-    const ensureCss = (href) => {
-      if (document.querySelector(`link[href="${href}"]`)) return;
-      const link = document.createElement('link');
-      link.rel = 'stylesheet';
-      link.href = href;
-      link.setAttribute('data-aplayer-css', '1');
-      document.head.appendChild(link);
+    const loadScript = (urls) =>
+      window.__loadCdnScript ? window.__loadCdnScript(urls) : Promise.reject(new Error('CDN loader unavailable'));
+
+    const ensureCss = (urls) => {
+      if (window.__loadCdnCss) {
+        return window.__loadCdnCss(urls, 'data-aplayer-css').then((loadedHref) => {
+          activeAplayerCss = loadedHref;
+        });
+      }
+      return Promise.resolve();
     };
 
-    // 防止 ClientRouter 切页时把动态插入的 APlayer 样式表清除
+    // 防止 ClientRouter 切页时把动态插入的 APlayer 样式表清除（保留实际生效的 CDN 地址）
     document.addEventListener('astro:before-swap', (e) => {
       const targetDoc = e.newDocument;
-      if (targetDoc && !targetDoc.querySelector(`link[href="${aplayerCss}"]`)) {
+      if (targetDoc && activeAplayerCss && !targetDoc.querySelector('link[data-aplayer-css="1"]')) {
         const link = targetDoc.createElement('link');
         link.rel = 'stylesheet';
-        link.href = aplayerCss;
+        link.href = activeAplayerCss;
         link.setAttribute('data-aplayer-css', '1');
         targetDoc.head.appendChild(link);
       }
@@ -203,7 +374,7 @@ const enabled = true;
     const bootAplayer = () => {
       if (booted) return;
       booted = true;
-      ensureCss(aplayerCss);
+      ensureCss(aplayerCss).catch(() => {});
       loadScript(aplayerJs)
         .then(() => loadScript(metingJs))
         .then(() => {
