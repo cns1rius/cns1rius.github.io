@@ -187,7 +187,7 @@
         applyTheme();
         document.addEventListener('astro:after-swap', applyTheme);
       })();
-    })();</script><!-- Astro 原生无刷新视图过渡 --><meta name="astro-view-transitions-enabled" content="true"><meta name="astro-view-transitions-fallback" content="animate"><script type="module" src="/_astro/ClientRouter.astro_astro_type_script_index_0_lang.C-p_3Nro.js"></script><link rel="stylesheet" href="/_astro/PageHeader.pnVleLKx.css"><style>.toc-link[data-astro-cid-7k3pnqyz]{color:var(--text-secondary);border-left:2px solid #0000;border-radius:.5rem;align-items:center;gap:.35rem;padding:.2rem .52rem;line-height:1.38;transition:background-color .18s,color .18s,border-color .18s;display:flex}.toc-link[data-astro-cid-7k3pnqyz]:hover{color:var(--primary);background:var(--primary-soft)}.toc-link[data-astro-cid-7k3pnqyz].is-active{color:#fff;background:var(--primary);font-weight:600}.toc-link[data-astro-cid-7k3pnqyz].is-active .toc-num[data-astro-cid-7k3pnqyz]{color:#ffffffd9}.toc-num[data-astro-cid-7k3pnqyz]{font-family:var(--font-mono);color:var(--text-muted);shrink:0;font-size:.78em}.toc-tree[data-astro-cid-7k3pnqyz]:not(.is-expanded-all) .toc-child[data-astro-cid-7k3pnqyz]{display:none}.toc-tree[data-astro-cid-7k3pnqyz]:not(.is-expanded-all) .toc-item[data-astro-cid-7k3pnqyz].is-branch-open>.toc-child[data-astro-cid-7k3pnqyz]{display:block}
+    })();</script><!-- Astro 原生无刷新视图过渡 --><meta name="astro-view-transitions-enabled" content="true"><meta name="astro-view-transitions-fallback" content="animate"><script type="module" src="/_astro/ClientRouter.astro_astro_type_script_index_0_lang.C-p_3Nro.js"></script><link rel="stylesheet" href="/_astro/PageHeader.B08TSyvy.css"><style>.toc-link[data-astro-cid-7k3pnqyz]{color:var(--text-secondary);border-left:2px solid #0000;border-radius:.5rem;align-items:center;gap:.35rem;padding:.2rem .52rem;line-height:1.38;transition:background-color .18s,color .18s,border-color .18s;display:flex}.toc-link[data-astro-cid-7k3pnqyz]:hover{color:var(--primary);background:var(--primary-soft)}.toc-link[data-astro-cid-7k3pnqyz].is-active{color:#fff;background:var(--primary);font-weight:600}.toc-link[data-astro-cid-7k3pnqyz].is-active .toc-num[data-astro-cid-7k3pnqyz]{color:#ffffffd9}.toc-num[data-astro-cid-7k3pnqyz]{font-family:var(--font-mono);color:var(--text-muted);shrink:0;font-size:.78em}.toc-tree[data-astro-cid-7k3pnqyz]:not(.is-expanded-all) .toc-child[data-astro-cid-7k3pnqyz]{display:none}.toc-tree[data-astro-cid-7k3pnqyz]:not(.is-expanded-all) .toc-item[data-astro-cid-7k3pnqyz].is-branch-open>.toc-child[data-astro-cid-7k3pnqyz]{display:block}
 </style><script type="module" src="/_astro/page.DygoyXTF.js"></script></head><body class="min-h-screen flex flex-col"><!-- 顶部切页加载进度条（Pace.js 风格，零依赖原生 GPU 合成） --><div id="top-progress-bar" aria-hidden="true"></div><!-- 柔和固定壁纸层 --><div class="site-bg-layer" style="background-image: url('/img/cover/bg.webp')"></div><!-- 顶部常驻导航 --><header id="site-navbar" class="fixed top-0 inset-x-0 z-40 h-16 transition-all duration-300 nav-transparent"><!-- 精准三区对齐：
        1) 大头贴+站点名留在视口左上角（xl+ 脱离网格流固定左侧，不挤占下方对齐）
        2) 内层与下方 #content-inner 同为 max-w-7xl mx-auto + 12 列网格：
@@ -1035,13 +1035,14 @@ const codeCollapseHeight = 380;
           });
         };
 
-        // 8.5 旧站同款木桶等高拼图相册（按每张图自然宽高比精确分行拉齐，绝不裁切，保留底部图注栏）
+        // 8.5 旧站同款木桶等高拼图相册（按每张图真实宽高比 flex-nowrap 分行，零裁切、零亚像素换行错位）
         window.initBlogGalleries = function () {
           const GAP = 6;
+          const galleryItemsMap = (window.__blogGalleryItems = window.__blogGalleryItems || new WeakMap());
 
-          const normalizeGallery = (gallery) => {
-            if (gallery.dataset.galleryNormalized === '1') return;
-            gallery.dataset.galleryNormalized = '1';
+          const collectItems = (gallery) => {
+            if (galleryItemsMap.has(gallery)) return galleryItemsMap.get(gallery);
+
             // 兼容 MDX <Gallery> 内直接写 Markdown 图片（被包在 <p> 里或裸 <img>）
             gallery.querySelectorAll(':scope > p').forEach((p) => {
               while (p.firstChild) gallery.insertBefore(p.firstChild, p);
@@ -1065,83 +1066,123 @@ const codeCollapseHeight = 380;
                 }
               }
             });
+
+            const items = Array.from(gallery.querySelectorAll('.blog-gallery-item'));
+            galleryItemsMap.set(gallery, items);
+            return items;
           };
 
           const layoutGallery = (gallery) => {
-            const containerW = Math.floor(gallery.clientWidth);
+            const containerW = gallery.getBoundingClientRect().width;
             if (containerW <= 0) return;
 
-            const items = Array.from(gallery.querySelectorAll(':scope > .blog-gallery-item')).map((el) => {
+            const rawItems = collectItems(gallery);
+            if (!rawItems.length) return;
+
+            const items = rawItems.map((el) => {
               const img = el.querySelector('img');
+              const media = el.querySelector('.blog-gallery-media');
               const ratio =
                 img && img.naturalWidth > 0 && img.naturalHeight > 0
                   ? img.naturalWidth / img.naturalHeight
                   : 4 / 3;
-              return { el, img, ratio: Math.max(0.35, Math.min(4, ratio)) };
+              return { el, img, media, ratio: Math.max(0.45, Math.min(3.5, ratio)) };
             });
-            if (!items.length) return;
 
-            const targetH = containerW < 520 ? 175 : containerW < 760 ? 215 : 245;
-            const maxLastRowH = Math.round(targetH * 1.42);
+            const targetH = containerW < 480 ? 155 : containerW < 760 ? 200 : 235;
+            const maxRowRatio = (containerW / targetH) * 1.15;
             const rows = [];
             let cur = [];
-            let curRatioSum = 0;
+            let curRatio = 0;
 
             for (const item of items) {
-              cur.push(item);
-              curRatioSum += item.ratio;
-              const estWidth = curRatioSum * targetH + (cur.length - 1) * GAP;
-              if (estWidth >= containerW) {
-                rows.push({ items: cur, ratioSum: curRatioSum, full: true });
-                cur = [];
-                curRatioSum = 0;
+              // 若加入当前图后超过理想行宽且当前行已有图，比较加与不加哪个更接近目标行高
+              if (cur.length > 0 && (curRatio + item.ratio) * targetH + cur.length * GAP > containerW) {
+                const hWithout = (containerW - (cur.length - 1) * GAP) / curRatio;
+                const hWith = (containerW - cur.length * GAP) / (curRatio + item.ratio);
+                if (Math.abs(hWith - targetH) < Math.abs(hWithout - targetH)) {
+                  cur.push(item);
+                  curRatio += item.ratio;
+                  rows.push({ items: cur, ratioSum: curRatio, full: true });
+                  cur = [];
+                  curRatio = 0;
+                  continue;
+                }
+                rows.push({ items: cur, ratioSum: curRatio, full: true });
+                cur = [item];
+                curRatio = item.ratio;
+              } else {
+                cur.push(item);
+                curRatio += item.ratio;
               }
             }
             if (cur.length) {
-              rows.push({ items: cur, ratioSum: curRatioSum, full: false });
+              rows.push({ items: cur, ratioSum: curRatio, full: false });
             }
 
+            // 用 flex-nowrap 行容器重排，避免任何子像素宽度溢出导致的错误换行
+            const frag = document.createDocumentFragment();
             rows.forEach((row) => {
-              const count = row.items.length;
-              const totalGap = (count - 1) * GAP;
-              const naturalH = (containerW - totalGap) / row.ratioSum;
-              const isFullRow = row.full || naturalH <= maxLastRowH;
-              const rowH = Math.max(120, Math.round(isFullRow ? naturalH : Math.min(naturalH, maxLastRowH)));
+              const rowEl = document.createElement('div');
+              rowEl.className = 'blog-gallery-row';
+              const isSparseLast = !row.full && row.ratioSum < maxRowRatio * 0.55;
 
-              let usedW = 0;
-              row.items.forEach((item, idx) => {
-                let itemW;
-                if (isFullRow && idx === count - 1) {
-                  itemW = Math.max(40, containerW - totalGap - usedW);
-                } else {
-                  itemW = Math.min(containerW, Math.max(40, Math.round(item.ratio * rowH)));
-                  usedW += itemW;
-                }
-                item.el.style.width = `${itemW}px`;
-                if (item.img) {
-                  item.img.style.height = `${rowH}px`;
-                }
+              row.items.forEach((item) => {
+                const rStr = item.ratio.toFixed(4);
+                item.el.style.width = '';
+                item.el.style.flex = `${rStr} 1 0%`;
+                if (item.media) item.media.style.aspectRatio = rStr;
+                if (item.img) item.img.style.height = '100%';
+                rowEl.appendChild(item.el);
               });
+
+              // 末行只有少量图时补一个透明占位，保持自然比例不强行拉满整行
+              if (isSparseLast) {
+                const spacer = document.createElement('div');
+                spacer.className = 'blog-gallery-spacer';
+                spacer.style.flex = `${(maxRowRatio * 0.72 - row.ratioSum).toFixed(4)} 1 0%`;
+                rowEl.appendChild(spacer);
+              }
+              frag.appendChild(rowEl);
             });
+
+            gallery.replaceChildren(frag);
+            gallery.dataset.galleryReady = '1';
           };
 
           document.querySelectorAll('.blog-gallery').forEach((gallery) => {
-            normalizeGallery(gallery);
+            const items = collectItems(gallery);
             layoutGallery(gallery);
 
             if (gallery.dataset.galleryBound === '1') return;
             gallery.dataset.galleryBound = '1';
 
-            const schedule = () => requestAnimationFrame(() => layoutGallery(gallery));
-            gallery.querySelectorAll('img').forEach((img) => {
-              if (!img.complete) {
+            let rafId = 0;
+            const schedule = () => {
+              if (rafId) cancelAnimationFrame(rafId);
+              rafId = requestAnimationFrame(() => {
+                rafId = 0;
+                layoutGallery(gallery);
+              });
+            };
+
+            items.forEach((el) => {
+              const img = el.querySelector('img');
+              if (img && (!img.complete || img.naturalWidth === 0)) {
                 img.addEventListener('load', schedule, { once: true });
                 img.addEventListener('error', schedule, { once: true });
               }
             });
 
             if (typeof ResizeObserver !== 'undefined') {
-              const ro = new ResizeObserver(schedule);
+              let lastW = Math.round(gallery.getBoundingClientRect().width);
+              const ro = new ResizeObserver(() => {
+                const w = Math.round(gallery.getBoundingClientRect().width);
+                if (Math.abs(w - lastW) > 4) {
+                  lastW = w;
+                  schedule();
+                }
+              });
               ro.observe(gallery);
             }
           });
